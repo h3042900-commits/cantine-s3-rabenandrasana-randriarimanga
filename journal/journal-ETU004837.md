@@ -18,7 +18,7 @@
 | 2026-12-18 | T5 : R5, R6, R7 (calcul du montant) | 62497d2 | N2-01 à N2-09 | À faire par le binôme |
 | 2026-12-18 | T6 : route `POST /annuler/@id` et R8 | cddf55a | N2-10 à N2-19 | À faire par le binôme |
 | 2026-12-18 | T7 : jeux d'essai du niveau 2, réponses aux questions | f873dfd | N2-01 à N2-19 : les 19 cas réussis ; au total 43 cas sur 43 | À faire par le binôme |
-| 2026-12-18 | T8 : journaux, `NOTES.md`, étiquette `niveau-2` | (ce commit : voir `git log`) | Les 43 cas relus | À faire par le binôme |
+| 2026-12-18 | T8 : journaux, `NOTES.md`, étiquette `niveau-2` | 321d7cd | Les 43 cas relus | À faire par le binôme |
 | 2026-12-18 | B1 (bonus) : pas de chevauchement pour un même client | 40b7791 | B1-01 à B1-04 ; au total 47 cas sur 47 | À faire par le binôme |
 
 ## Difficultés rencontrées

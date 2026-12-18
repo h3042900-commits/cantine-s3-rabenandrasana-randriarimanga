@@ -16,7 +16,7 @@ L'IA (Claude) a écrit le code de départ de toutes les tâches T1 à T8 à part
 | 5 | 2026-12-18 | Claude | Calcul du montant R5, R6, R7 en entiers (T5) | Gardée : `intdiv` partout, arrondi par `intdiv($montant + 99, 100) * 100` | N2-01 à N2-09 (dont N2-05 : majoration puis arrondi) | 62497d2 |
 | 6 | 2026-12-18 | Claude | Route `POST /annuler/@id` et R8 (T6) | Gardée : le statut change, la ligne n'est pas supprimée | N2-10 à N2-19 | cddf55a |
 | 7 | 2026-12-18 | Claude | Jeux d'essai du niveau 2 et réponses aux questions (T7) | Gardée | 43 cas sur 43 | f873dfd |
-| 8 | 2026-12-18 | Claude | Rédaction de ces journaux et de `NOTES.md` (T8) | Gardée : les parties personnelles sont à compléter par l'étudiant | Relecture des hash avec `git log` | (T8) |
+| 8 | 2026-12-18 | Claude | Rédaction de ces journaux et de `NOTES.md` (T8) | Gardée : les parties personnelles sont à compléter par l'étudiant | Relecture des hash avec `git log` | 321d7cd |
 | 9 | 2026-12-18 | Claude | Bonus B1 : pas de chevauchement pour un même client | Gardée : comparaison du nom avec `LOWER`, réservations annulées ignorées | B1-01 à B1-04 ; 47 cas sur 47 | 40b7791 |
 
 ## Bilan personnel
