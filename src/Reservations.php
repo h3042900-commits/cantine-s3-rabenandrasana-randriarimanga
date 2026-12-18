@@ -48,7 +48,10 @@ final class Reservations
         // (B1 : bonus facultatif, après R4)
 
 
-        $montant = 0; // le prix arrive à la tâche T5
+        // R5, R6, R7 : montant
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $menu]);
+        $montant = Prix::calculer($couverts, $jours, (int) $stmt->fetchColumn(), $ecart);
 
         $stmt = $pdo->prepare(
             "INSERT INTO reservations
