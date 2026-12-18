@@ -16,4 +16,4 @@ Dates::lire (src/Dates.php) : createFromFormat('!Y-m-d', ...) transforme le text
 R4, Disponibilite::places : on boucle sur chaque jour de la période (modify("+$i day")). Pour chaque jour, une requête additionne les couverts des réservations confirmées dont la période contient ce jour (date_debut <= jour AND date_fin >= jour). Si déjà réservés + demandés > 120, on refuse. Les annulées sont exclues par statut = 'confirmee'.
 
 R7, Prix::arrondirCentaine : intdiv($montant + 99, 100) * 100 arrondit à la centaine supérieure sans virgule. 4 950 donne 5 000, 5 000 reste 5 000 et 5 001 donne 5 100.
-R8, Annulation::pourcentage : l'écart est un nombre de jours avec signe. Négatif : refus. 7 ou plus : 100 %. De 3 à 6 : 50 %. De 0 à 2 : 0 %. Le remboursement vaut intdiv(montant * pourcentage, 100).
+R8, Annulation::pourcentage : l'écart est un nombre de jours avec signe. Négatif : refus. 7 ou plus : 100 %. De 3 à 6 : 50 %. De 0 à 2 : 0 %. Le remboursement vaut intdiv(montant * pourcentage, 100)

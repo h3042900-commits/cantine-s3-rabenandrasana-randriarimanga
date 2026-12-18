@@ -23,8 +23,16 @@
 
 ## Difficultés rencontrées
 
-(À compléter avec vos propres difficultés : un problème, la cause trouvée, la solution.)
+php -I refusé	Cette option n'existe pas	Lancer simplement php tests/jeux-essai.php
+Une suppression de dossier bloquée	Une commande rm -rf avec * est refusée par sécurité	Créer des dossiers neufs au lieu de supprimer
+Date 2026-02-30	createFromFormat la transforme en 2 mars	Reformater la date et la comparer au texte saisi
+Date du jour invalide	L'énoncé ne dit pas quoi faire	La refuser avec un message R2 (réservation) ou R8 (annulation), et le noter dans NOTES.md
 
 ## Apprentissages
 
-(À compléter : une notion maintenant comprise, une erreur à ne plus faire.)
+
+Argent en entiers : intdiv partout, jamais de round() sur des nombres à virgule.
+Ordre des contrôles : R1, R2, R3, R4, B1, avec le premier refus seul affiché.
+Date du jour en paramètre, pas lue sur l'horloge : les tests sont reproductibles.
+Requêtes préparées : jamais de variable collée dans le SQL.
+Annuler = changer le statut, pas supprimer.
