@@ -21,7 +21,7 @@ final class Reservations
         $finTexte = trim((string) ($d['date_fin'] ?? ''));
         $jourTexte = trim((string) ($d['date_jour'] ?? ''));
 
-        // Les contrôles se font dans l'ordre : R1, R2, puis (T3) R3 et R4. Le premier refus s'affiche seul.
+        // Les contrôles se font dans l'ordre : R1, R2, R3, puis R4. Le premier refus s'affiche seul.
         if (($e = Validation::dateJour($jourTexte)) !== null) {
             return self::erreur($e);
         }
@@ -31,9 +31,23 @@ final class Reservations
         if (($e = Validation::dates($debutTexte, $finTexte)) !== null) {
             return self::erreur($e);
         }
-        // (R3 et R4 : tâche T3)
 
+        $jour = Dates::lire($jourTexte);
+        $debut = Dates::lire($debutTexte);
+        $fin = Dates::lire($finTexte);
         $couverts = (int) $couvertsTexte;
+        $jours = Dates::ecart($debut, $fin) + 1;   // nombre de jours, premier et dernier compris
+        $ecart = Dates::ecart($jour, $debut);      // jours entre la date du jour et le premier jour
+
+        if (($e = Disponibilite::delai($ecart)) !== null) {
+            return self::erreur($e);
+        }
+        if (($e = Disponibilite::places($pdo, $debut, $jours, $couverts)) !== null) {
+            return self::erreur($e);
+        }
+        // (B1 : bonus facultatif, après R4)
+
+
         $montant = 0; // le prix arrive à la tâche T5
 
         $stmt = $pdo->prepare(
