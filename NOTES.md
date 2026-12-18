@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule sont binaires et ne représentent pas exactement 0,1 ou 0,2 : en PHP, `0.1 + 0.2 == 0.3` vaut `false` (le résultat est 0,30000000000000004). Pour de l'argent, de petites erreurs s'accumuleraient et des comparaisons seraient fausses ; les entiers sont exacts.
+2. Avec une suppression, on perdrait par exemple la date d'annulation et le montant remboursé (et aussi le montant d'origine et le fait que le client avait réservé). Garder la ligne permet de justifier les remboursements et de faire des statistiques.
+3. Le résultat ne dépend plus du jour où on lance le test : un jeu d'essai donne toujours la même réponse (reproductible), et on peut tester les cas limites (écart de 2 ou de 7 jours...) sans attendre ni modifier l'horloge du serveur.
