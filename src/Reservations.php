@@ -21,7 +21,17 @@ final class Reservations
         $finTexte = trim((string) ($d['date_fin'] ?? ''));
         $jourTexte = trim((string) ($d['date_jour'] ?? ''));
 
-        // (R1 à R4 : ajoutées aux tâches T2 et T3)
+        // Les contrôles se font dans l'ordre : R1, R2, puis (T3) R3 et R4. Le premier refus s'affiche seul.
+        if (($e = Validation::dateJour($jourTexte)) !== null) {
+            return self::erreur($e);
+        }
+        if (($e = Validation::saisies($pdo, $client, $menu, $couvertsTexte)) !== null) {
+            return self::erreur($e);
+        }
+        if (($e = Validation::dates($debutTexte, $finTexte)) !== null) {
+            return self::erreur($e);
+        }
+        // (R3 et R4 : tâche T3)
 
         $couverts = (int) $couvertsTexte;
         $montant = 0; // le prix arrive à la tâche T5
