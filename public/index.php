@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Reservations;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -22,6 +23,31 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+// Réaffiche la page unique avec un message de résultat.
+function afficher(array $resultat, array $saisie, string $dateJour): void
+{
+    $pdo = Database::connexion();
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $resultat['message'],
+        'type' => $resultat['type'],
+        'saisie' => $saisie,
+        'dateJour' => $dateJour,
+    ]);
+}
+
+// T1 : lecture du formulaire, enregistrement, message de résultat.
+Flight::route('POST /reserver', function () {
+    $donnees = Flight::request()->data->getData();
+    $dateJour = trim((string) ($donnees['date_jour'] ?? '2026-03-02'));
+    $resultat = Reservations::reserver(Database::connexion(), $donnees);
+
+    // Succès : on vide le formulaire ; refus : on le remplit avec la saisie.
+    afficher($resultat, $resultat['type'] === 'erreur' ? $donnees : [], $dateJour);
+});
+
+// Vos autres routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
