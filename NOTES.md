@@ -4,7 +4,7 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
+| Étudiant A | RABENANDRASANA Fenosoa Haniel | ETU004837 | |
 | Étudiant B | | ETU | |
 
 Adresse du dépôt public : 
@@ -80,7 +80,21 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+Une classe par tâche, pour limiter les conflits entre les deux étudiants :
+
+| Tâche | Fichier | Contenu |
+|---|---|---|
+| T1 | `src/Reservations.php`, `public/index.php` | route `POST /reserver`, lecture du formulaire, enregistrement, message |
+| T2 | `src/Validation.php`, `src/Dates.php` | R1 (saisies) et R2 (dates) |
+| T3 | `src/Disponibilite.php` | R3 (délai) et R4 (disponibilité) |
+| T4 | `tests/jeux-essai.php`, `tests/cas-niveau1.php` | jeux d'essai du niveau 1 |
+| T5 | `src/Prix.php` | R5, R6, R7 (montant, entiers seulement) |
+| T6 | `src/Annulation.php`, `public/index.php` | route `POST /annuler/@id` et R8 |
+| T7 | `tests/cas-niveau2.php` | jeux d'essai du niveau 2 |
+| T8 | `journal/`, `NOTES.md` | journaux, réponses, étiquettes |
+
+- Les tests se lancent avec `php tests/jeux-essai.php` (une base neuve pour chaque cas).
+- Une date du jour invalide n'est pas prévue par l'énoncé : elle est refusée avec un message `R2` (réservation) ou `R8` (annulation).
 
 ---
 
