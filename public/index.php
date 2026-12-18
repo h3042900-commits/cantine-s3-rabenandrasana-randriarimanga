@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use App\Annulation;
 use App\Database;
 use App\Reservations;
 
@@ -48,6 +49,12 @@ Flight::route('POST /reserver', function () {
     afficher($resultat, $resultat['type'] === 'erreur' ? $donnees : [], $dateJour);
 });
 
-// Vos autres routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+// T6 : annulation avec remboursement (R8).
+Flight::route('POST /annuler/@id', function (string $id) {
+    $donnees = Flight::request()->data->getData();
+    $dateJour = trim((string) ($donnees['date_jour'] ?? '2026-03-02'));
+
+    afficher(Annulation::annuler(Database::connexion(), $id, $dateJour), [], $dateJour);
+});
 
 Flight::start();
