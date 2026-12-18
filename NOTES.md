@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Le navigateur n'est pas sûr : les contrôles HTML se contournent (outils de développement, `curl`, formulaire modifié) et ne sont pas les mêmes d'un navigateur à l'autre. Le serveur doit donc toujours revérifier ce qu'il reçoit avant d'enregistrer.
+2. Elle est appliquée dans la requête SQL de R4, dans `src/Disponibilite.php` (`WHERE statut = 'confirmee'`). Si on l'oubliait, Mme Hanta verrait des jours « complets » à cause de réservations annulées, et refuserait des clients alors que la cuisine a de la place.
+3. Pour que le résultat soit prévisible : une saisie qui viole plusieurs règles donne toujours le même message, et la règle coûteuse (accès à la base pour R4) n'est lancée que si les précédentes sont bonnes. Exemple : 60 couverts (R1) avec un début le 2026-03-03 (R3) : R1 s'affiche, car il passe avant R3.
 
 ### Niveau 2
 
