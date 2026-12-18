@@ -5,9 +5,9 @@
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
 | Étudiant A | RABENANDRASANA Fenosoa Haniel | ETU004837 | |
-| Étudiant B | | ETU | |
+| Étudiant B | RANDRIARIMANGA Anjaratiana Nathanaël | ETU004697 | |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/h3042900-commits/cantine-s3-rabenandrasana-randriarimanga
 
 ---
 
