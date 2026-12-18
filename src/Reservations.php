@@ -45,7 +45,9 @@ final class Reservations
         if (($e = Disponibilite::places($pdo, $debut, $jours, $couverts)) !== null) {
             return self::erreur($e);
         }
-        // (B1 : bonus facultatif, après R4)
+        if (($e = Chevauchement::verifier($pdo, $client, $debutTexte, $finTexte)) !== null) {
+            return self::erreur($e);
+        }
 
 
         // R5, R6, R7 : montant
